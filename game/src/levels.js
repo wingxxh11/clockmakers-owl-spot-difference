@@ -1,7 +1,8 @@
-// levels.js — the campaign: three scenes, each a list of planted
+// levels.js — the Grand Tour campaign: six scenes, 84 planted
 // differences in panel coordinates (596x560). Painters read the
 // same ids, so a difference can never drift from its hit circle.
-// Difficulty rises by count and by how quietly each change hides.
+// Difficulty tier rises scene by scene, by count and by how
+// quietly each change hides among denser props.
 
 export const PANEL_W = 596;
 export const PANEL_H = 560;
@@ -10,6 +11,7 @@ export const LEVELS = [
   {
     id: "attic",
     title: "1 · The Clockmaker's Attic",
+    tab: "1 · Attic", tier: "Gentle",
     host: "Professor Hoot watches every tick.",
     parSeconds: 150,
     hints: 3,
@@ -31,6 +33,7 @@ export const LEVELS = [
   {
     id: "harbor",
     title: "2 · Dawn at Gull Harbor",
+    tab: "2 · Harbor", tier: "Easy",
     host: "Captain Miso the cat keeps the dock.",
     parSeconds: 170,
     hints: 3,
@@ -52,6 +55,7 @@ export const LEVELS = [
   {
     id: "garden",
     title: "3 · The Fox's Tea Garden",
+    tab: "3 · Garden", tier: "Medium",
     host: "Madame Renard pours for twelve guests.",
     parSeconds: 200,
     hints: 2,
@@ -70,6 +74,82 @@ export const LEVELS = [
       { id: "napkin", x: 196, y: 408, r: 30, label: "A napkin folded itself away" },
       { id: "lantern2", x: 470, y: 330, r: 34, label: "The garden lantern lit up" },
       { id: "path", x: 298, y: 516, r: 42, label: "A stepping stone cracked" },
+    ],
+  },
+  {
+    id: "station",
+    title: "4 · The Night Train Station",
+    tab: "4 · Station", tier: "Hard",
+    host: "Conductor Bram the badger checks every ticket.",
+    parSeconds: 230,
+    hints: 2,
+    differences: [
+      { id: "sign", x: 298, y: 62, r: 46, label: "The station sign changed colour" },
+      { id: "stclock", x: 92, y: 118, r: 40, label: "The station clock tells another time" },
+      { id: "signal", x: 516, y: 116, r: 34, label: "The signal light changed" },
+      { id: "pigeons", x: 424, y: 72, r: 40, label: "A pigeon joined the roost" },
+      { id: "hanglamp", x: 182, y: 96, r: 32, label: "A hanging lamp went out" },
+      { id: "poster", x: 66, y: 238, r: 38, label: "The poster emblem changed" },
+      { id: "trainwin", x: 472, y: 246, r: 38, label: "A train window went dark" },
+      { id: "steam", x: 528, y: 186, r: 38, label: "The steam grew a puff" },
+      { id: "badge", x: 298, y: 240, r: 30, label: "Bram's cap badge changed colour" },
+      { id: "tie", x: 298, y: 362, r: 30, label: "Bram's tie changed colour" },
+      { id: "lantern", x: 412, y: 368, r: 36, label: "Bram's lantern went out" },
+      { id: "benchcat", x: 138, y: 338, r: 38, label: "The bench cat wandered off" },
+      { id: "suitcase", x: 104, y: 446, r: 38, label: "The suitcase changed colour" },
+      { id: "hatbox", x: 498, y: 448, r: 38, label: "The hatbox stripe changed colour" },
+      { id: "platform", x: 552, y: 338, r: 32, label: "The platform number changed" },
+    ],
+  },
+  {
+    id: "bakery",
+    title: "5 · The Bakery Market",
+    tab: "5 · Bakery", tier: "Harder",
+    host: "Pippa the pig bakes for the whole market.",
+    parSeconds: 260,
+    hints: 2,
+    differences: [
+      { id: "awning", x: 298, y: 66, r: 46, label: "An awning stripe changed colour" },
+      { id: "pretzel", x: 104, y: 104, r: 36, label: "The pretzel sign changed colour" },
+      { id: "bunting2", x: 158, y: 152, r: 34, label: "A bunting flag changed colour" },
+      { id: "curtain", x: 518, y: 128, r: 36, label: "The window curtain changed colour" },
+      { id: "scale", x: 66, y: 196, r: 34, label: "A scale weight vanished" },
+      { id: "loaves", x: 498, y: 232, r: 40, label: "A loaf left the shelf" },
+      { id: "cake2", x: 98, y: 308, r: 42, label: "A cherry left the display cake" },
+      { id: "hatband", x: 298, y: 226, r: 30, label: "Pippa's hat band changed colour" },
+      { id: "apron", x: 298, y: 406, r: 32, label: "Pippa's apron emblem changed" },
+      { id: "tray", x: 414, y: 362, r: 38, label: "A croissant left the tray" },
+      { id: "jamjar", x: 472, y: 336, r: 34, label: "A jam jar changed flavour" },
+      { id: "mouse", x: 434, y: 158, r: 32, label: "The shelf mouse scurried off" },
+      { id: "flowers", x: 196, y: 452, r: 34, label: "The counter flowers changed colour" },
+      { id: "undercat", x: 128, y: 480, r: 36, label: "The cat under the counter left" },
+      { id: "chalk", x: 540, y: 442, r: 36, label: "The chalkboard price changed" },
+    ],
+  },
+  {
+    id: "observatory",
+    title: "6 · The Winter Observatory Fair",
+    tab: "6 · Observatory", tier: "Expert",
+    host: "Professor Waddles charts the winter sky.",
+    parSeconds: 300,
+    hints: 2,
+    differences: [
+      { id: "constellation", x: 238, y: 66, r: 40, label: "A star joined the constellation" },
+      { id: "saturn", x: 104, y: 98, r: 44, label: "Saturn lost its ring" },
+      { id: "comet", x: 428, y: 60, r: 40, label: "The comet's tail grew" },
+      { id: "banner", x: 298, y: 134, r: 42, label: "A fair banner flag changed colour" },
+      { id: "bulbs", x: 392, y: 122, r: 34, label: "A string bulb changed colour" },
+      { id: "ferris", x: 88, y: 268, r: 46, label: "A ferris cabin changed colour" },
+      { id: "scopeowl", x: 478, y: 176, r: 32, label: "The telescope owl flew off" },
+      { id: "telescope", x: 446, y: 262, r: 42, label: "The telescope band changed colour" },
+      { id: "earmuffs", x: 298, y: 242, r: 34, label: "Waddles' earmuffs changed colour" },
+      { id: "scarf2", x: 298, y: 336, r: 30, label: "Waddles' scarf changed colour" },
+      { id: "starchart", x: 192, y: 396, r: 38, label: "The star chart gained a star" },
+      { id: "cocoa", x: 404, y: 416, r: 34, label: "The cocoa lost its marshmallow" },
+      { id: "stall", x: 514, y: 348, r: 40, label: "The stall awning changed colour" },
+      { id: "gift", x: 116, y: 476, r: 38, label: "The gift ribbon changed colour" },
+      { id: "snowman", x: 516, y: 462, r: 40, label: "The snowman lost his carrot nose" },
+      { id: "icerink", x: 298, y: 518, r: 42, label: "The ice rink cracked" },
     ],
   },
 ];
