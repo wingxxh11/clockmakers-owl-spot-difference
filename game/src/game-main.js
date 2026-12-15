@@ -165,9 +165,9 @@ function drawHud(now) {
        688, 72, 18, "#7f5539");
   // Progress pips under the counter.
   hunt.level.differences.forEach((diff, i) => {
-    const px = 640 - (hunt.level.differences.length - 1) * 13
-      + i * 26;
-    circle(ctx, px, 98, 8,
+    const px = 640 - (hunt.level.differences.length - 1) * 9
+      + i * 18;
+    circle(ctx, px, 98, 6.5,
            hunt.found.has(diff.id) ? "#1d9e57" : "#e8dcc3", 2);
   });
   // Score, clock, hints, combo on the right.
