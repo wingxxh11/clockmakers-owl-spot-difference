@@ -82,7 +82,7 @@ function stageShot() {
   }
   if (shot === "cover") {
     magnifierOn = true;
-    lens = { panel: 1, x: 446, y: 330, seen: true };
+    lens = { panel: 1, x: 408, y: 362, seen: true };
   }
 }
 stageShot();
@@ -270,8 +270,8 @@ function drawHud(now) {
   toolPill(1010, "LENS (M)", magnifierOn);
   toolPill(1140, "BLINK (B)", blinkOn);
   if (hunt.combo >= 2 && hunt.running) {
-    box(ctx, 836, 64, 118, 28, "#a63d40", 14);
-    text(ctx, `COMBO x${hunt.combo}`, 895, 79, 16, "#ffffff");
+    box(ctx, 784, 64, 118, 28, "#a63d40", 14);
+    text(ctx, `COMBO x${hunt.combo}`, 843, 79, 16, "#ffffff");
   }
   // Footer: campaign strip, message line and controls.
   ctx.fillStyle = "#17494d";

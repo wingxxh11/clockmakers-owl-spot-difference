@@ -30,10 +30,11 @@ export function paintObservatory(ctx, changed) {
   ellipse(ctx, 298, 518, 150, 34, null);
   ellipse(ctx, 262, 508, 60, 13, "rgba(255,255,255,0.65)", 0);
   if (has("icerink")) {
-    line(ctx, 238, 506, 282, 518, "#457b9d", 3.5);
-    line(ctx, 282, 518, 330, 508, "#457b9d", 3.5);
-    line(ctx, 282, 518, 296, 536, "#457b9d", 3.5);
-    line(ctx, 330, 508, 356, 522, "#457b9d", 3);
+    line(ctx, 232, 504, 282, 518, "#457b9d", 5);
+    line(ctx, 282, 518, 334, 506, "#457b9d", 5);
+    line(ctx, 282, 518, 296, 538, "#457b9d", 5);
+    line(ctx, 334, 506, 362, 522, "#457b9d", 4.5);
+    line(ctx, 256, 512, 246, 530, "#457b9d", 4.5);
   }
   // Snow sparkles.
   for (let i = 0; i < 22; i++) {
@@ -78,15 +79,17 @@ export function paintObservatory(ctx, changed) {
   }
 
   // Comet top-right; its tail can grow.
-  circle(ctx, 462, 48, 15, "#fff3b0");
-  const tail = has("comet") ? 92 : 52;
-  shape(ctx, "rgba(168,218,220,0.85)", (c) => {
-    c.moveTo(452, 38);
-    c.lineTo(462 - tail, 14);
-    c.lineTo(448, 52);
-    c.lineTo(462 - tail * 0.7, 66);
+  const tail = has("comet") ? 96 : 54;
+  shape(ctx, "rgba(168,218,220,0.8)", (c) => {
+    c.moveTo(456, 34);
+    c.lineTo(462 - tail, 10);
+    c.lineTo(450, 48);
+    c.lineTo(462 - tail * 0.72, 70);
     c.closePath();
   }, 2);
+  line(ctx, 452, 40, 462 - tail * 0.88, 22, "#eaf6f6", 4);
+  line(ctx, 450, 54, 462 - tail * 0.66, 62, "#eaf6f6", 3.5);
+  circle(ctx, 462, 48, 15, "#fff3b0");
   star(ctx, 462, 48, 12, "#ffd166");
 
   // Fair banner across the top; one flag can change colour.
@@ -108,7 +111,7 @@ export function paintObservatory(ctx, changed) {
       c.lineTo(x, y + 24);
     }, 2.5);
   });
-  text(ctx, "WINTER FAIR", 298, 108, 21, "#ffe9a8");
+  text(ctx, "WINTER FAIR", 298, 100, 19, "#ffe9a8");
 
   // String bulbs right; one bulb can change colour.
   ctx.beginPath();
@@ -138,7 +141,7 @@ export function paintObservatory(ctx, changed) {
     const y = 268 + Math.sin(a) * 104;
     line(ctx, 88, 268, x, y, "#8d7fc4", 4);
     let fill = ["#ef476f", "#ffd166", "#06d6a0", "#118ab2"][i % 4];
-    if (has("ferris") && i === 1) fill = "#7b2cbf";
+    if (has("ferris") && i === 6) fill = "#7b2cbf";
     box(ctx, x - 17, y - 4, 34, 30, fill, 8);
     box(ctx, x - 11, y + 2, 22, 13, "#eaf6f6", 4);
   }
