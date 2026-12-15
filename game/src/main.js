@@ -89,12 +89,12 @@ function drawPanel(originX, changed, now) {
   for (const diff of hunt.level.differences) {
     if (!hunt.found.has(diff.id)) continue;
     ctx.beginPath();
-    ctx.arc(diff.x, diff.y, diff.r * 0.82, 0, Math.PI * 2);
+    ctx.arc(diff.x, diff.y, diff.r * 0.96, 0, Math.PI * 2);
     ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 9;
+    ctx.lineWidth = 10;
     ctx.stroke();
     ctx.strokeStyle = "#1d9e57";
-    ctx.lineWidth = 5.5;
+    ctx.lineWidth = 6;
     ctx.stroke();
     circle(ctx, diff.x + diff.r * 0.58, diff.y - diff.r * 0.58,
            13, "#1d9e57");
@@ -146,12 +146,13 @@ function drawHud(now) {
   text(ctx, "THE CLOCKMAKER'S OWL", 24, 34, 27, "#ffe9a8", "left");
   text(ctx, "spot the difference", 24, 66, 19, "#bfe3dd", "left",
        "italic");
-  // Level tabs.
+  // Level tabs, kept clear of the counter card.
+  const tabLabels = ["1 · Attic", "2 · Harbor", "3 · Garden"];
   LEVELS.forEach((level, i) => {
-    const x = 24 + i * 196;
+    const x = 24 + i * 158;
     const active = i === hunt.levelIndex;
-    box(ctx, x, 84, 186, 26, active ? "#ffd166" : "#1f5c61", 13);
-    text(ctx, level.title, x + 93, 98, 15.5,
+    box(ctx, x, 84, 148, 26, active ? "#ffd166" : "#1f5c61", 13);
+    text(ctx, tabLabels[i], x + 74, 98, 16,
          active ? "#3b2a20" : "#d8f3dc");
   });
   // The counter: how many differences remain, impossible to miss.
@@ -179,11 +180,11 @@ function drawHud(now) {
        overPar ? "#ffb703" : "#ffffff");
   text(ctx, `par ${formatClock(hunt.level.parSeconds)}`, 1146, 86,
        15, "#bfe3dd");
+  text(ctx, "HINTS (H)", 402, 26, 15, "#bfe3dd", "left");
   for (let i = 0; i < hunt.level.hints; i++) {
-    star(ctx, 972 + i * 34, 90, 13,
+    star(ctx, 416 + i * 34, 56, 14,
          i < hunt.hintsLeft ? "#ffb703" : "#3d6b6f");
   }
-  text(ctx, "hints (H)", 1064, 90, 15, "#bfe3dd", "left");
   if (hunt.combo >= 2 && hunt.running) {
     box(ctx, 836, 76, 118, 30, "#a63d40", 15);
     text(ctx, `COMBO x${hunt.combo}`, 895, 92, 17, "#ffffff");
@@ -300,8 +301,8 @@ canvas.addEventListener("pointerdown", (event) => {
   // Level tabs.
   if (y >= 84 && y <= 110) {
     LEVELS.forEach((level, i) => {
-      const tx = 24 + i * 196;
-      if (x >= tx && x <= tx + 186) startLevel(i);
+      const tx = 24 + i * 158;
+      if (x >= tx && x <= tx + 148) startLevel(i);
     });
     return;
   }
