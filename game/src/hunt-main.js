@@ -1,4 +1,4 @@
-// game-main.js — frame, HUD and input for The Clockmaker's Owl.
+// hunt-main.js — frame, HUD and input for The Clockmaker's Owl.
 // Two near-identical pictures sit side by side; found differences
 // ring in green on BOTH panels, the counter of how many remain
 // sits big at top centre, and level tabs, score, clock and hints
